@@ -1357,10 +1357,8 @@ em {
 
 .plans {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 18px;
-  max-width: 1000px;
-  margin-inline: auto;
   align-items: stretch;
 }
 
@@ -1444,8 +1442,7 @@ em {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
   gap: 10px;
-  max-width: 1000px;
-  margin: 0 auto 18px;
+  margin: 0 0 18px;
 }
 
 .specs li {
@@ -1477,6 +1474,11 @@ em {
 .plan__count b { font-weight: 800; font-size: 20px; letter-spacing: -0.02em; }
 
 .plan--featured .plan__count { background: var(--ink); color: #fff; }
+
+/* Custom: text în loc de număr */
+.plan__count--text { display: grid; gap: 4px; background: rgba(255, 255, 255, 0.08); color: #fff; }
+.plan__count--text strong { font-size: 34px; line-height: 1; letter-spacing: -0.045em; color: var(--green); }
+.plan__count--text span { font-size: 14px; color: rgba(255, 255, 255, 0.65); }
 .plan--featured .plan__count strong { color: var(--green); }
 
 .plan .plan__list { margin: 26px 0 30px; gap: 12px; }
@@ -1500,8 +1502,7 @@ em {
 
 /* explicația hook + body */
 .hookbody {
-  max-width: 1000px;
-  margin: 18px auto 0;
+  margin: 18px 0 0;
   padding: 26px 28px;
   border: 1px solid var(--line-dark);
   border-radius: var(--radius);
@@ -1832,6 +1833,8 @@ body:has(.navbar__links.is-open) .wa-float { opacity: 0; pointer-events: none; }
   .review:nth-child(n + 3) { border-top: 1px solid var(--line); }
   .reels { grid-template-columns: repeat(3, 1fr); }
   .bento { grid-template-columns: repeat(2, 1fr); }
+  .plans { grid-template-columns: 1fr 1fr; }
+  .plans .plan:last-child { grid-column: 1 / -1; }
   .process__steps { grid-template-columns: repeat(2, 1fr); row-gap: 30px; }
   .process__steps li:nth-child(3) { padding-left: 0; border-left: 0; }
 }
